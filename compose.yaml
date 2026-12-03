@@ -1,0 +1,66 @@
+x-runtime: &runtime
+  build: .
+  environment:
+    DATABASE_URL: postgresql+psycopg://agros:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/agros
+    SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+    APP_ENV: ${APP_ENV:-development}
+    AGROS_DEMO_ENABLED: ${AGROS_DEMO_ENABLED:-auto}
+    HTTPS_ONLY: ${HTTPS_ONLY:-0}
+    CELERY_BROKER_URL: redis://redis:6379/0
+    AGROSALT_DATA: /data
+    STAC_API_URL: ${STAC_API_URL:-https://earth-search.aws.element84.com/v1}
+    SENTINEL_COLLECTION: ${SENTINEL_COLLECTION:-sentinel-2-c1-l2a}
+    WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+    WEATHER_API_URL: ${WEATHER_API_URL:-https://api.open-meteo.com/v1/forecast}
+    WEATHER_HISTORY_API_URL: ${WEATHER_HISTORY_API_URL:-https://archive-api.open-meteo.com/v1/archive}
+    WEATHER_REFRESH_INTERVAL_HOURS: ${WEATHER_REFRESH_INTERVAL_HOURS:-3}
+    SATELLITE_CHECK_INTERVAL_HOURS: ${SATELLITE_CHECK_INTERVAL_HOURS:-12}
+  volumes:
+    - appdata:/data
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: agros
+      POSTGRES_DB: agros
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres.sql:/docker-entrypoint-initdb.d/10-postgres.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U agros -d agros"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes:
+      - redisdata:/data
+  migrate:
+    <<: *runtime
+    command: ["alembic","upgrade","head"]
+    depends_on:
+      db: {condition: service_healthy}
+  app:
+    <<: *runtime
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:8766:8766"
+  worker:
+    <<: *runtime
+    command: ["celery","-A","field_worker:celery","worker","--concurrency=2","-l","INFO"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+  scheduler:
+    <<: *runtime
+    command: ["celery","-A","field_worker:celery","beat","-s","/data/celerybeat","-l","INFO"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+volumes:
+  appdata:
+  pgdata:
+  redisdata:

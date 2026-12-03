@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AGROS · Dala kabineti</title>
+    <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/assets/vendor/geoman/geoman.css" />
+    <link rel="stylesheet" href="/assets/pilot.css?v=profile3" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="AGROS bosh sahifa"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 11C12 11 17 3 28 4M4 17C12 17 17 9 28 10M4 23C12 23 17 15 28 16M4 29C12 29 17 21 28 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>AGROS<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Asosiy navigatsiya"><a href="#features">Imkoniyatlar</a><a href="#how">Qanday ishlaydi?</a><a href="#pricing">Tariflar</a><a href="#about">Biz haqimizda</a><a href="#contact">Bog‘lanish</a></nav>
+      <div class="header-actions"><span class="pilot-label"><i></i> Surxondaryo · PROFILE v3</span><button id="login" class="header-login">Kirish <span aria-hidden="true">↗</span></button></div>
+    </header>
+    <main id="public">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> SUN’IY YO‘LDOSH + AGROTAHLIL</span>
+          <h1>Dalangizni <em>yaxshiroq</em><br class="wide-only"> tushuning.</h1>
+          <p class="hero-lead">Qishloq xo‘jaligi uchun aqlli monitoring va qarorlar platformasi.</p>
+          <p>Sun’iy yo‘ldosh va meteorologik ma’lumotlar asosida ekinlaringizni kuzating, xavflarni baholang va parvarishni rejalashtiring.</p>
+          <div class="hero-actions"><button id="start">Boshlash <span>↗</span></button><button class="secondary" id="demo"><span class="play-icon">▷</span> Demo hisobga kirish</button></div>
+          <div class="hero-note"><span>Sentinel-2</span><span>Open-Meteo</span><span>IoT talab qilinmaydi</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Dala monitoringi konseptual tasviri">
+          <div class="visual-top"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg> DALA ATLASI</span><span class="live-tag">KONSEPT</span></div>
+          <div class="visual-map"><img src="/assets/assets/field-atlas.svg" alt="Dala konturi va vegetatsiya zonalarining sxematik ko‘rinishi"/><div class="map-label"><span class="map-dot"></span> Tanlangan dala</div><div class="map-scale">NDVI · sxema <div class="gradient-scale"></div><div class="scale-labels"><span>Past</span><span>Yuqori</span></div></div></div>
+          <div class="visual-bottom"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 8 6 6-4 4-6-6zM9 7 5 3 2 6l4 4M17 15l4 4-3 3-4-4M16 3a7 7 0 0 1 5 5M16 7a3 3 0 0 1 1 1M3 17a7 7 0 0 0 4 4"/></svg> Sentinel-2 monitoringi</span><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l5-6 4 3 5-7"/></svg> Individual tahlil</span></div>
+          <div class="float-note"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-9-1-17 3-16 11 1 6 9 6 13 1 3-4 3-8 3-12ZM4 20l11-11"/></svg> <div><b>Har bir dala alohida.</b><small>Har bir qaror ma’lumotga asoslangan.</small></div></div>
+        </div>
+      </section>
+      <div class="source-strip"><span>MA’LUMOT MANBALARI</span><b><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 8 6 6-4 4-6-6zM9 7 5 3 2 6l4 4M17 15l4 4-3 3-4-4M16 3a7 7 0 0 1 5 5M16 7a3 3 0 0 1 1 1M3 17a7 7 0 0 0 4 4"/></svg> Sentinel-2</b><b><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a4 4 0 1 1 1-8 6 6 0 0 1 11-2 5 5 0 1 1 2 10H5ZM8 20l-1 2M13 20l-1 2"/></svg> Open-Meteo</b><b><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg> GIS / GeoJSON</b><b><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l5-6 4 3 5-7"/></svg> Agroanalitika</b></div>
+      <div class="wrap landing-wrap">
+        <section id="features" class="landing-section"><div class="section-heading"><div><small>01 / IMKONIYATLAR</small><h2>Bir dala. Barcha muhim ma’lumotlar.</h2></div><p>Kuzatuvdan amaliy tavsiyagacha — fermer uchun zarur vositalar yagona kabinetda.</p></div><div class="cards feature-grid"><article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span><h3>Dala xaritasi</h3><p>Xaritada istalgan shakldagi yer chegarasini chizing va maydonni avtomatik hisoblang.</p></article><article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-9-1-17 3-16 11 1 6 9 6 13 1 3-4 3-8 3-12ZM4 20l11-11"/></svg></span><h3>Ekin salomatligi</h3><p>Sentinel-2 indekslari orqali vegetatsiya va stress belgilarini kuzating.</p></article><article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 7 9 7 13a7 7 0 0 1-14 0c0-4 5-9 7-13Z"/></svg></span><h3>Sug‘orish</h3><p>ET₀ va yog‘in prognozidan taxminiy suv ehtiyojini hisoblang.</p></article><article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a4 4 0 1 1 1-8 6 6 0 0 1 11-2 5 5 0 1 1 2 10H5ZM8 20l-1 2M13 20l-1 2"/></svg></span><h3>Agrometeorologiya</h3><p>Dala koordinatasiga mos ob-havo prognozi va xavflarni ko‘ring.</p></article><article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span><h3>Ekin tanlash</h3><p>Mavsum davomiyligi va suv imkoniyatiga mos ekinlarni solishtiring.</p></article><article class="feature-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h2M14 15h2"/></svg></span><h3>Dala kundaligi</h3><p>Parvarish, vazifalar va yig‘im-terim bo‘yicha kuzatuvlarni bir joyda saqlang.</p></article></div></section>
+        <section id="how" class="landing-section how-section"><div class="section-heading"><div><small>02 / ISHLASH PRINSIPI</small><h2>Uch qadamda boshlang.</h2></div><p>Datchik o‘rnatish shart emas. Dala konturi va mavjud ma’lumotlar bilan ishlaymiz.</p></div><div class="steps"><article><span>01</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><h3>Dalani belgilang</h3><p>Hisob oching va xaritada haqiqiy chegarani chizing.</p></article><article><span>02</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 8 6 6-4 4-6-6zM9 7 5 3 2 6l4 4M17 15l4 4-3 3-4-4M16 3a7 7 0 0 1 5 5M16 7a3 3 0 0 1 1 1M3 17a7 7 0 0 0 4 4"/></svg><h3>Ma’lumotlarni oling</h3><p>Sentinel-2 kuzatuvlari va meteorologik prognozlar yig‘iladi.</p></article><article><span>03</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><h3>Qaror qabul qiling</h3><p>Indekslar, xavflar va amaliy tavsiyalarni ko‘ring.</p></article></div></section>
+        <section id="pricing" class="landing-section"><div class="section-heading"><div><small>03 / TARIFLAR</small><h2>Maydoningizga mos narx.</h2></div><p>Obuna hisob-kitobi monitoringga kiritilgan umumiy maydonga bog‘liq.</p></div><div class="pricing-grid"><article class="price-card"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-9-1-17 3-16 11 1 6 9 6 13 1 3-4 3-8 3-12ZM4 20l11-11"/></svg></span><h3>1 gektargacha</h3><p>Kichik yer va tomorqa egalari</p><div class="price-value">$5 <small>/ yil, jami</small></div><div class="price-month">$0.50 / oy, jami</div></article><article class="price-card featured-price"><span class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span><h3>1 gektardan ziyod</h3><p>Fermer va yirik maydonlar</p><div class="price-value">$10 <small>/ ga / yil</small></div><div class="price-month">$1 / ga / oy</div></article><article class="price-calculator"><small>HISOBLAGICH</small><h3>Obunangiz qancha?</h3><label>Jami maydon, ga<input id="calc" type="number" min="0" step="any" value="1" /></label><output id="cost"></output><p>Yillik tarif oylik to‘lovlar yig‘indisidan arzonroq.</p></article></div></section>
+        <section id="about" class="landing-section about-section"><div><small>04 / AGROS HAQIDA</small><h2>Mahalliy dehqonchilik uchun yaratilgan.</h2><p>Surxondaryo pilotida fermerlar, agroklasterlar va yangi yer egalariga dala holatini baholashda yordam beramiz.</p></div><div class="faq"><details><summary>Kuzatuv qachon yangilanadi?</summary><p>Bulutsiz tasvir mavjudligiga bog‘liq. Har bir kuzatuvning sanasi ko‘rsatiladi.</p></details><details><summary>Kontur rasmiy kadastr ma’lumotimi?</summary><p>Kontur foydalanuvchi belgilagan monitoring hududidir.</p></details><details><summary>Kasallik tashxisini aniqlaydimi?</summary><p>Platforma stress belgilarini va xavflarni baholaydi. Kasallikni dalada agronom bilan tasdiqlash kerak.</p></details></div></section>
+        <section id="contact" class="landing-section contact-section"><div><small>05 / ALOQA</small><h2>Birgalikda rivojlanamiz.</h2><p>Savol yoki taklifingiz bormi? Bizga yozing.</p></div><form id="contactForm"><label>Ismingiz<input name="name" placeholder="Ism va familiya" required /></label><label>Email<input type="email" name="email" placeholder="Email manzilingiz" required /></label><label>Xabar<textarea name="message" placeholder="Xabaringiz" required></textarea></label><button>Yuborish ↗</button></form></section>
+      </div>
+    </main>
+    <main id="desk" hidden class="wrap">
+      <details id="cabinetNav" open><summary>Kabinet menyusi</summary><div class="sidebar-caption">ISH MAYDONI</div><div id="sectionLinks"></div><div class="sidebar-foot"><span class="status-dot"></span> Surxondaryo · Pilot</div></details>
+      <div class="desk-content"><div class="desk-top"><div><small>SHAXSIY KABINET / UMUMIY HOLAT</small><h1 id="welcome"></h1><small id="profileInfo"></small><p>Dalalaringizni kuzating va muhim qarorlarni rejalashtiring.</p></div><span class="desk-status" id="deskStatus"><i></i> AGROS pilot</span></div>
+      <div id="demoBanner" class="demo-banner" hidden></div><div id="summary" class="cards"></div>
+      <div class="toolbar field-toolbar"><label>Faol dala<select id="selector"></select></label><div class="field-actions"><button id="newField">+ Dala qo‘shish</button><button id="editField" class="secondary">Tahrirlash</button><button id="deleteField" class="secondary">Arxivlash</button></div></div>
+      <section id="monitor"></section><section id="accountTools"></section></div>
+    </main>
+    <dialog id="auth">
+      <form id="authForm">
+        <small>AGROS HISOBI</small><h2 id="authTitle"></h2>
+        <div id="signup">
+          <label>Ism va familiya<input name="name" /></label
+          ><label
+            >Xo‘jalik turi<select name="kind">
+              <option>Fermer</option>
+              <option>Dehqon</option>
+              <option>Tomorqa egasi</option>
+              <option>Yangi yer egasi</option>
+              <option>Agroklaster</option>
+              <option>Agronom</option>
+            </select></label
+          >
+        </div>
+        <label>Email yoki xalqaro telefon<input name="email" required /></label
+        ><label
+          >Parol<input
+            type="password"
+            name="password"
+            minlength="10"
+            maxlength="128"
+            required
+        /></label>
+        <div id="terms">
+          <label
+            >Parolni tasdiqlang<input name="confirm" type="password"
+          /></label>
+          <details>
+            <summary>Maxfiylik va foydalanish shartlari</summary>
+            Hisob va kontur monitoring uchun saqlanadi. Kontur sun’iy yo‘ldosh
+            katalogiga, markaz koordinatasi ob-havo xizmatiga yuboriladi.
+            Agronomik qarorlarni joyida tekshiring.
+          </details>
+          <label
+            ><input type="checkbox" name="terms" /> Shartlarga roziman</label
+          >
+        </div>
+        <button id="authSubmit">Davom etish</button><button type="button" data-close>Yopish</button><output role="alert"></output><button id="authSwitch" type="button" class="secondary"></button><button id="authDemo" type="button" class="secondary">Demo hisobni to‘ldirish</button><p id="demoCredentials" hidden class="demo-banner"></p>
+      </form>
+      <details>
+        <summary>Taklif kodi yoki parolni tiklash</summary>
+        <form id="codeForm">
+          <select name="action">
+            <option value="accept-invitation">Jamoaga qo‘shilish</option>
+            <option value="recover">Parolni tiklash</option></select
+          ><label>Shaxsiy kod<input name="token" required /></label
+          ><label
+            >Yangi parol<input
+              type="password"
+              minlength="10"
+              maxlength="128"
+              name="password"
+              required /></label
+          ><button>Tasdiqlash</button><output></output>
+        </form>
+      </details>
+    </dialog>
+    <dialog id="editor">
+      <form id="fieldForm">
+        <small>DALANI BOSHQARISH</small><h2>Dala chegarasi va ekin</h2><p class="dialog-intro">Xaritada istalgan shakldagi kontur chizing, so‘ng dala ma’lumotlarini kiriting.</p>
+        <div class="toolbar">
+          <label
+            >Tuman
+            <select name="district" id="district"></select></label
+          ><button type="button" id="gps">GPS</button
+          ><button type="button" id="full">To‘liq ekran</button>
+        </div>
+        <div id="drawMap"></div>
+        <p id="metrics">
+          Xaritada nuqtalarni belgilang va birinchi nuqtani bosib konturni
+          yoping.
+        </p>
+        <div class="toolbar">
+          <label
+            >GeoJSON import
+            <input type="file" accept=".json,.geojson" id="import" /></label
+          ><button type="button" id="export">GeoJSON eksport</button>
+        </div>
+        <label>Dala nomi<input name="name" required maxlength="120" /></label
+        ><label
+          >Holat<select name="state">
+            <option value="empty">Hali ekilmagan</option>
+            <option value="planted">Ekin ekilgan</option>
+            <option value="harvested">Yig‘im-terim tugagan</option>
+            <option value="unknown">Noma’lum</option>
+          </select></label
+        >
+        <div id="cropInputs" class="grid">
+          <label>Ekin<input name="crop" /></label
+          ><label>Nav<input name="variety" /></label
+          ><label>Ekilgan sana<input type="date" name="planted" /></label
+          ><label>Rivojlanish bosqichi<input name="stage" /></label
+          ><label>Sug‘orish usuli<input name="method" /></label
+          ><label
+            >Oxirgi sug‘orish<input type="date" name="last_irrigation" /></label
+          ><label
+            >Kc<input
+              type="number"
+              step="any"
+              min=".01"
+              max="2"
+              name="kc" /></label
+          ><label
+            >Samaradorlik (0–1)<input
+              type="number"
+              step="any"
+              min=".01"
+              max="1"
+              name="efficiency"
+          /></label>
+        </div>
+        <label>Tuproq turi<input name="soil" /></label>
+        <p>Chizilgan chegara foydalanuvchi belgilagan monitoring hududidir.</p>
+        <button>Konturni tasdiqlash va saqlash</button
+        ><button type="button" data-close>Bekor qilish</button><output></output>
+      </form>
+    </dialog>
+    
+    <div role="status" id="notice"></div>
+    <footer><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 11C12 11 17 3 28 4M4 17C12 17 17 9 28 10M4 23C12 23 17 15 28 16M4 29C12 29 17 21 28 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>AGROS<span class="brand-dot">.</span></span></a><div>Surxondaryo pilot loyihasi <span class="footer-sep">·</span> Sentinel-2 va meteorologiya</div><small>Chegaralar: geoBoundaries, OpenStreetMap/Wambacher (ODbL), OCHA ROCCA (CC BY 3.0 IGO).</small></footer>
+    <script src="/assets/vendor/leaflet/leaflet.js"></script>
+    <script src="/assets/vendor/geoman/geoman.js"></script>
+    <script src="/assets/vendor/chart/chart.umd.js"></script>
+    <script src="/assets/pilot.js?v=profile3" defer></script>
+  </body>
+</html>
